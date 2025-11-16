@@ -178,7 +178,7 @@ func TestGetUserReviewPRs(t *testing.T) {
 	postJSON(t, baseURL+"/pullRequest/create", prReq)
 
 	// Получить PR ревьювера
-	resp, err := http.Get(baseURL + "/user/getReview?user_id=reviewer_g")
+	resp, err := http.Get(baseURL + "/users/getReview?user_id=reviewer_g")
 	if err != nil {
 		t.Fatalf("get user review PRs failed: %v", err)
 	}
@@ -238,7 +238,7 @@ func TestSetUserActive(t *testing.T) {
 		"user_id":   "user_active",
 		"is_active": false,
 	}
-	resp := postJSON(t, baseURL+"/user/setIsActive", activeReq)
+	resp := postJSON(t, baseURL+"/users/setIsActive", activeReq)
 	if resp.StatusCode != http.StatusOK {
 		t.Fatalf("set-active failed: %v", resp.Status)
 	}
