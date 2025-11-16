@@ -1,0 +1,4 @@
+connection_string: "postgres://postgres:password@postgres:5432/review_service?sslmode=disable"
+
+# HTTP Server Configuration
+http_addr: ":8080"

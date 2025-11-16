@@ -1,0 +1,33 @@
+# docker-compose.yml
+version: '3.8'
+services:
+  app:
+    build: .
+    ports:
+      - "8080:8080"
+    depends_on:
+      - postgres
+    environment:
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_USER=postgres
+      - DB_PASSWORD=password
+      - DB_NAME=review_service
+    dns:
+      - 8.8.8.8
+      - 8.8.4.4
+
+  postgres:
+    image: postgres:15
+    environment:
+      - POSTGRES_DB=review_service
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./deployment/migrations/postgres:/docker-entrypoint-initdb.d  
+    ports:
+      - "5432:5432"
+
+volumes:
+  postgres_data:
